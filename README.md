@@ -4,10 +4,18 @@
 Проект не связан с телеканалом. Права на оригинальное оформление и музыку
 принадлежат их правообладателям.
 
-## Публикация на GitHub Pages
-1. Создайте репозиторий и загрузите в него содержимое этой папки (`index.html` должен быть в корне).
-2. Settings → Pages → Source: «Deploy from a branch», ветка `main`, папка `/ (root)`.
-3. Через пару минут сайт откроется по адресу `https://ЛОГИН.github.io/РЕПОЗИТОРИЙ/`.
+## Публикация через GitHub Actions
+1. Создайте репозиторий.
+2. Settings → Pages → Source: **GitHub Actions**.
+3. Загрузите всё содержимое этой папки, включая скрытую `.github`:
+
+       git init -b main
+       git add .
+       git commit -m "Зимние часы"
+       git remote add origin https://github.com/ЛОГИН/РЕПОЗИТОРИЙ.git
+       git push -u origin main
+
+4. Ход публикации виден на вкладке Actions. Каждый следующий push обновляет сайт.
 
 ## Локальный запуск
 `python3 -m http.server` и откройте http://localhost:8000.
